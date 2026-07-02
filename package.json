@@ -1,0 +1,91 @@
+{
+    "name": "js-stream-rdata",
+    "version": "0.1.0",
+    "description": "Stream RData and RDS data frames using the librdata C library",
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "files": [
+        "/dist",
+        "binding.gyp",
+        "/src/binding",
+        "prebuilds"
+    ],
+    "scripts": {
+        "test": "jest",
+        "build": "rm -rf dist && tsc",
+        "build:native": "node-gyp rebuild",
+        "install": "node-gyp-build",
+        "prebuild-win": "prebuildify --platform win32 --arch x64 && prebuildify --platform win32 --arch ia32",
+        "prebuild-win-cross-x64": "bash scripts/prebuild-win-cross.sh x64",
+        "prebuild-win-cross-ia32": "bash scripts/prebuild-win-cross.sh ia32",
+        "prebuild-win-cross": "npm run prebuild-win-cross-x64 && npm run prebuild-win-cross-ia32",
+        "build-win-cross-x64": "npm run build && npm run prebuild-win-cross-x64",
+        "build-win-cross-ia32": "npm run build && npm run prebuild-win-cross-ia32",
+        "build-win-cross": "npm run build && npm run prebuild-win-cross",
+        "prebuild-mac": "prebuildify --platform darwin --arch x64 && prebuildify --platform darwin --arch arm64",
+        "prebuild-linux": "prebuildify --platform linux --arch x64 && prebuildify --platform linux --arch arm64",
+        "build:prebuilds": "npm run prebuild-win && npm run prebuild-mac && npm run prebuild-linux",
+        "release": "npm run lint && npm run test && npm run build && npm run build:native && npm publish",
+        "lint": "eslint . --ignore-pattern 'dist'"
+    },
+    "keywords": [
+        "librdata",
+        "rdata",
+        "rds"
+    ],
+    "prettier": {
+        "tabWidth": 4,
+        "singleQuote": true
+    },
+    "jest": {
+        "preset": "ts-jest",
+        "testEnvironment": "node",
+        "transform": {
+            "^.+\\.ts?$": [
+                "ts-jest",
+                {
+                    "tsconfig": {
+                        "isolatedModules": true
+                    }
+                }
+            ]
+        },
+        "transformIgnorePatterns": [
+            "<rootDir>/node_modules/"
+        ],
+        "moduleNameMapper": {
+            "^class/(.*)$": "<rootDir>/src/class/$1",
+            "^interfaces/(.*)$": "<rootDir>/src/interfaces/$1"
+        }
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/defineEditor/js-stream-librdata.git"
+    },
+    "author": "Dmitry Kolosov",
+    "license": "MIT",
+    "devDependencies": {
+        "@types/jest": "^30.0.0",
+        "@types/node": "^26.1.0",
+        "@typescript-eslint/eslint-plugin": "^8.53.1",
+        "@typescript-eslint/parser": "^8.53.1",
+        "eslint": "^9.39.2",
+        "eslint-config-prettier": "^10.1.8",
+        "husky": "^9.1.7",
+        "node-gyp": "^12.1.0",
+        "prebuildify": "^6.0.1",
+        "ts-jest": "^29.4.6",
+        "typescript": "^6.0.3",
+        "typescript-eslint": "^8.53.1"
+    },
+    "dependencies": {
+        "js-array-filter": "^0.2.2",
+        "node-addon-api": "^8.5.0",
+        "node-gyp-build": "^4.8.4"
+    },
+    "husky": {
+        "hooks": {
+            "pre-commit": "npm run lint"
+        }
+    }
+}
