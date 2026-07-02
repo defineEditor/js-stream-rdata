@@ -1,7 +1,7 @@
 {
     "name": "js-stream-rdata",
     "version": "0.1.0",
-    "description": "Stream RData and RDS data frames using the librdata C library",
+    "description": "Read RData and RDS data frames using the librdata C library",
     "main": "dist/index.js",
     "types": "dist/index.d.ts",
     "files": [
